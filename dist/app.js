@@ -31,6 +31,18 @@ function similarity(expected, actual, relative) {
   return 100 * mean(expected.map((gap, i) =>
     Math.max(0, 1 - Math.abs(actual[i] * scale - gap) / Math.max(1, gap))));
 }
+function timingInsight(expected, actual) {
+  const differences = actual.map((gap, i) => gap - expected[i]);
+  const largest = differences.reduce((best, delta, i) =>
+    Math.abs(delta) > Math.abs(differences[best]) ? i : best, 0);
+  const drift = differences[largest];
+  const pace = "Average gap " + Math.round(mean(actual)) + " ms (profile " +
+    Math.round(mean(expected)) + " ms). ";
+  if (Math.abs(drift) < 0.5) return pace + "All gaps matched within half a millisecond.";
+  return pace + "Largest timing difference was between keys " + (largest + 1) +
+    " and " + (largest + 2) + ", " + Math.round(Math.abs(drift)) + " ms " +
+    (drift > 0 ? "slower." : "faster.");
+}
 function feedback(message, state = "") {
   $("feedback").textContent = message;
   $("feedback").dataset.state = state;
@@ -77,6 +89,7 @@ function refresh() {
     target ? "Repeat your phrase with the same rhythm." : "Choose 2–64 characters and type the same phrase three times.";
 }
 function switchMode(next) {
+  $("insight").textContent = "Verify your phrase to compare your pace with your profile.";
   verifying = next;
   samples = [];
   target = "";
@@ -159,6 +172,8 @@ document.querySelector("form").onsubmit = event => {
     }
   } else {
     const exact = phrase === profile.phrase;
+    $("insight").textContent = exact ? timingInsight(profile.gaps, gaps)
+      : "Type the enrolled phrase to compare the same key pairs.";
     const score = exact ? similarity(profile.gaps, gaps, $("method").value === "relative") : 0;
     const pass = exact && score >= 100 - Number($("tolerance").value);
     const result = (pass ? "Unlocked" : "Denied") + " · " + score.toFixed(2) + "% similarity";

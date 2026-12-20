@@ -8,6 +8,10 @@ Type a custom phrase three consecutive times to enroll. A mismatch restarts the 
 
 Use a practice phrase. The profile includes readable text, and the client-side decision only controls this demo's feedback.
 
+On the landing page, click or keyboard-activate **Tap a beat** four times to measure three intervals and their average. A fifth tap starts another round. The sampler keeps its measurements in page memory and opens without enrollment.
+
+In the studio, **Timing insights** compares the mean recorded and attempted gaps and identifies the key pair with the largest raw timing difference. The measurements stay in milliseconds in both scoring modes.
+
 ## Question 01 — corrections and modifiers
 
 In [handleKeydown](dist/app.js), each accepted printable key adds one character and one performance.now() timestamp. Five letters give five timestamps. Backspace twice removes two characters and their corresponding timestamps with splice, leaving three of each. Shift has a multi-character key name and returns before capture. The uppercase letter adds the fourth timestamp, so intervals returns three gaps.

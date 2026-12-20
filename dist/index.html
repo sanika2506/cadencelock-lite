@@ -6,6 +6,7 @@
   <meta name="description" content="Explore how the rhythm between your keystrokes can become a typing profile.">
   <title>CadenceLock Lite</title>
   <link rel="stylesheet" href="landing.css">
+  <script defer src="sampler.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -22,7 +23,7 @@
         <p class="privacy">Your typing profile stays in this browser.</p>
       </div>
       <figure class="monitor">
-        <figcaption><strong>Cadence monitor</strong><span>Example timing</span></figcaption>
+        <figcaption><strong>Rhythm sampler</strong><span id="sample-label">Example timing</span></figcaption>
         <div class="plot" role="img" aria-label="Example of eight keystroke gaps. Each pair of bars compares enrolled and attempted timing.">
           <div class="axis" aria-hidden="true"><span>300 ms</span><span>200</span><span>100</span><span>0</span></div>
           <div class="bars" aria-hidden="true">
@@ -37,6 +38,10 @@
           </div>
         </div>
         <div class="legend"><span>Expected</span><span>Actual</span></div>
+        <div class="sampler">
+          <button id="tap" aria-describedby="sample-status">Tap a beat</button>
+          <output id="sample-status" aria-live="polite">Tap four beats to measure your pace.</output>
+        </div>
       </figure>
     </section>
     <section class="guide" aria-labelledby="how">
