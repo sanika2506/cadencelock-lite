@@ -25,7 +25,7 @@ if (!motionPreference.matches) {
       particle.y += particle.vy;
       particle.vx *= .97;
       particle.vy *= .97;
-      particle.life -= .025;
+      particle.life -= .05;
       context.beginPath();
       context.fillStyle = "rgba(128, 170, 50, " + Math.max(0, particle.life * .32) + ")";
       context.arc(particle.x, particle.y, Math.max(.1, particle.life * particle.radius), 0, Math.PI * 2);
@@ -36,6 +36,8 @@ if (!motionPreference.matches) {
   }
 
   function add(x, y, count) {
+    if (document.hidden) return;
+    if (particles.length > 40) particles.splice(0, particles.length - 40);
     for (let i = 0; i < count; i++) {
       const angle = Math.random() * Math.PI * 2;
       const speed = Math.random() * (count > 3 ? 3 : 1);
@@ -53,7 +55,7 @@ if (!motionPreference.matches) {
   resize();
   addEventListener("resize", resize);
   addEventListener("pointermove", event => {
-    if (event.pointerType === "mouse" && Math.random() < .3) add(event.clientX, event.clientY, 1);
+    if (event.pointerType === "mouse" && Math.random() < .1) add(event.clientX, event.clientY, 1);
   }, { passive: true });
   addEventListener("pointerdown", event => add(event.clientX, event.clientY, 12), { passive: true });
 

@@ -30,6 +30,10 @@ Normalized rhythm mode first multiplies all observed gaps by the ratio of the ex
 
 Headless Edge exercised three-sample enrollment, reload persistence, matching and mismatching submissions, repeat suppression, paste cancellation, editing with Backspace and Shift, and both 200/300 ms scoring examples. No console errors or uncaught browser exceptions occurred in that run.
 
+The app warns touch users to use a physical keyboard. It accepts printable keys from the active keyboard layout, including Caps Lock and Shift output. IME composition is not measured. A correction removes corresponding timestamps and hold times. The minimum phrase length is four characters. Tolerance ranges from 0% to 60% and never accepts a text mismatch. The four-character minimum still offers very little timing data, so this remains an educational demo.
+
+Run the scoring tests with `node --test scoring.test.js`. A Lighthouse run on the deployed landing page reported accessibility 100, best practices 100, and SEO 100. Keyboard hardware comparisons and testing under heavy browser load require physical devices.
+
 [User stories checklist](USER_STORIES.chk) · [README questions](05_README_QUESTIONS.MD)
 
 [Open the public Vercel demo](https://cadencelock-lite-kappa.vercel.app)

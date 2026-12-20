@@ -223,6 +223,7 @@ async function initialize() {
         localStorage.setItem(storageKey, JSON.stringify(profile));
       } else if (typeof saved.hash === "string" && saved.length === saved.gaps.length + 1) profile = saved;
     }
+    if (saved && !profile) localStorage.removeItem(storageKey);
   } catch {
     feedback("Browser storage is unavailable. Allow local storage to save a profile.", "fail");
   }
