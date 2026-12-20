@@ -1,0 +1,13 @@
+[x] Enroll three consecutive matching samples and persist a custom profile.
+[x] Capture inter-key intervals with performance.now() and ignore event.repeat.
+[x] Block paste during enrollment and verification.
+[x] Synchronize timestamps through Backspace and clearing.
+[x] Configure verification tolerance.
+[x] Compare expected and actual intervals in the live cadence monitor.
+[x] Announce unlock or denial with numeric similarity.
+[x] Use a responsive layout and keyboard-accessible controls.
+[x] Switch between normalized rhythm and strict milliseconds.
+[x] Show the five most recent verification attempts.
+[x] Check rendering, input behavior and console output in Edge.
+[x] Document the similarity algorithm and include a browser screenshot.
+[ ] Deploy the live site.
