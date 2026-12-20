@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CadenceLock Lite</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CadenceLock Lite</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script><script defer src="motion.js"></script></head>
 <body><header><b><a class="studio-brand" href="index.html"><i aria-hidden="true">▥</i> CadenceLock</a></b><small>LITE</small></header>
-<main><h1>Rhythm studio<span>.</span></h1><p>Enroll your typing rhythm and compare each keystroke against your profile.</p>
+<main><h1>Rhythm studio<span>.</span></h1><p>Record a phrase, then see how closely you can repeat its timing.</p>
 <nav aria-label="Studio mode"><button id="enroll">Enroll profile</button><button id="verify">Verify rhythm</button></nav>
 <div class="layout"><section class="panel"><div class="heading"><h2 id="title">Enroll profile</h2><strong id="step">Sample 1 / 3</strong></div>
 <form><label for="phrase">Passphrase</label><input id="phrase" type="text" autocomplete="off" spellcheck="false" maxlength="64" placeholder="Type your passphrase"><p id="hint">Choose 2–64 characters and type the same phrase three times.</p><button class="primary" id="submit">Record sample</button> <button type="button" id="clear">Clear input</button></form>
@@ -9,4 +9,4 @@
 <section class="panel settings"><div class="heading"><h2>Match settings</h2></div><label for="tolerance">Tolerance <output id="percent">20%</output></label><input id="tolerance" type="range" min="0" max="60" value="20"><div class="ends"><span>Strict</span><span>Forgiving</span></div><label for="method">Timing mode</label><select id="method"><option value="strict">Strict milliseconds</option><option value="relative">Normalized rhythm</option></select></section></div>
 <section class="scope"><div class="heading"><h2>Cadence monitor</h2><small>INTER-KEY LATENCY / MS</small></div><div class="legend"><span>Expected</span><span>Actual</span></div><div id="chart" aria-label="Timing intervals"></div><p id="caption"></p></section>
 <section class="history"><h2>Timing insights</h2><p id="insight">Verify your phrase to compare your pace with your profile.</p></section>
-<section class="history"><h2>Attempt history</h2><ol id="history"><li>No verification attempts this session.</li></ol></section></main></body></html>
+<section class="history"><h2>Attempt history</h2><ol id="history"><li>No verification attempts this session.</li></ol></section></main><footer><div><a href="index.html">CadenceLock Lite</a><p>A small experiment in typing rhythm. Your profile lives in your browser.</p></div><a href="https://github.com/sanika2506/cadencelock-lite">Source code</a></footer></body></html>

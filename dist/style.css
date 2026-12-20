@@ -44,3 +44,12 @@ input[type=range] { width: 100%; accent-color: #485e39; }
 .history ol { padding-left: 1.5rem; }
 :focus-visible { outline: 3px solid #597c3b; outline-offset: 3px; }
 @media(max-width:680px) { .layout { grid-template-columns: 1fr; } .scope .heading { align-items: start; flex-direction: column; } }
+.cursor-ink{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+.reveal.is-visible{opacity:1;transform:none}
+button,.panel{transition:transform .2s ease,box-shadow .2s ease}
+button:not(:disabled):hover{transform:translateY(-2px)}
+footer{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;padding:2rem max(5%,calc((100vw - 1040px)/2));background:#20251e;color:white}
+footer a{color:white}
+footer p{color:#c7d0c2;margin:.4rem 0 0}
+@media(prefers-reduced-motion:reduce){.reveal,button,.panel{transition:none;opacity:1;transform:none}}

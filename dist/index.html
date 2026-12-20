@@ -7,6 +7,7 @@
   <title>CadenceLock Lite</title>
   <link rel="stylesheet" href="landing.css">
   <script defer src="sampler.js"></script>
+  <script defer src="motion.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -16,11 +17,11 @@
   <main>
     <section class="hero" aria-labelledby="headline">
       <div class="intro">
-        <p class="eyebrow"><span></span> Keystroke dynamics demo</p>
-        <h1 id="headline">Every keystroke<br class="headline-break"> has a <em>rhythm.</em></h1>
-        <p class="lede">Type a practice passphrase three times to build your rhythm profile. Try it again to see how closely your timing matches, gap by gap.</p>
+        <p class="eyebrow"><span></span> Typing rhythm experiment</p>
+        <h1 id="headline">The way you type<br class="headline-break"> is <em>yours.</em></h1>
+        <p class="lede">Type a phrase three times. Then see whether you can repeat its timing.</p>
         <a class="launch" href="studio.html">Open rhythm studio</a>
-        <p class="privacy">Your typing profile stays in this browser.</p>
+        <p class="privacy">Your phrase and timing stay in this browser.</p>
       </div>
       <figure class="monitor">
         <figcaption><strong>Rhythm sampler</strong><span id="sample-label">Example timing</span></figcaption>
@@ -45,13 +46,14 @@
       </figure>
     </section>
     <section class="guide" aria-labelledby="how">
-      <h2 id="how">How it works</h2>
+      <h2 id="how">Try it in three steps</h2>
       <div class="steps">
-        <div><h3>Enroll a phrase</h3><p>Three matching samples establish your average timing between keys.</p></div>
-        <div><h3>Compare an attempt</h3><p>The live monitor shows which gaps land close to your recorded rhythm.</p></div>
-        <div><h3>Adjust the match</h3><p>Move the tolerance slider or switch between strict and normalized timing.</p></div>
+        <div><h3>Choose a phrase</h3><p>Type it three times to record the gaps between your keys.</p></div>
+        <div><h3>Type it again</h3><p>Watch the bars show where your timing changed.</p></div>
+        <div><h3>Set your range</h3><p>Move the tolerance slider and try both timing modes.</p></div>
       </div>
     </section>
   </main>
+  <footer><div><a class="brand" href="index.html">CadenceLock <small>Lite</small></a><p>A small experiment in typing rhythm. Your profile lives in your browser.</p></div><div><a href="studio.html">Open studio</a><a href="https://github.com/sanika2506/cadencelock-lite">Source code</a></div></footer>
 </body>
 </html>

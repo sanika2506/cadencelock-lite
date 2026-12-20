@@ -80,3 +80,16 @@ h1 em { font-family: Georgia, serif; font-weight: 400; color: #405c37; }
 @media(max-width: 360px) {
   .sampler { flex-wrap: wrap; }
 }
+.cursor-ink{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.is-visible{opacity:1;transform:none}
+.intro h1{animation:headline-in .9s both}
+.launch,.steps>div,.source{transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.launch:hover,.steps>div:hover{transform:translateY(-4px);box-shadow:0 12px 26px -17px #244023}
+@keyframes headline-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+footer{display:flex;justify-content:space-between;gap:2rem;align-items:start;background:#20251e;color:white;padding:2.4rem max(5%,calc((100vw - 1170px)/2));}
+footer p{color:#c7d0c2;margin:.5rem 0 0}
+footer>div:last-child{display:flex;gap:1.5rem;flex-wrap:wrap}
+footer>div:last-child a{white-space:nowrap}
+@media(max-width:600px){footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.reveal,.intro h1,.launch,.steps>div,.source{animation:none;transition:none;opacity:1;transform:none}}
