@@ -9,5 +9,4 @@
 [x] Switch between normalized rhythm and strict milliseconds.
 [x] Show the five most recent verification attempts.
 [x] Check rendering, input behavior and console output in Edge.
-[x] Document the similarity algorithm and include a browser screenshot.
-[x] Deploy the live site.
+[x] Document the similarity algorithm, include a browser screenshot, and deploy the live site.
