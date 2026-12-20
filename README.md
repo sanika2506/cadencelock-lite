@@ -1,6 +1,6 @@
 # CadenceLock Lite
 
-A keyboard rhythm trainer built with HTML, CSS and vanilla JavaScript. Open [the studio](dist/index.html) in a desktop browser or serve the dist directory from a static web server.
+A keyboard rhythm trainer built with HTML, CSS and vanilla JavaScript. Open the [landing page](dist/index.html) or go straight to [the studio](dist/studio.html) in a desktop browser. The dist directory can also be served by any static web server.
 
 ![CadenceLock studio after a successful unlock, showing paired timing bars](docs/studio.png)
 
@@ -28,4 +28,4 @@ Headless Edge exercised three-sample enrollment, reload persistence, matching an
 
 [User stories checklist](USER_STORIES.chk) · [README questions](05_README_QUESTIONS.MD)
 
-[Open the deployed studio (owner access)](https://cadencelock-lite-scriptwars.equalforum128.chatgpt.site)
+[Open the public Vercel demo](https://cadencelock-lite-kappa.vercel.app)

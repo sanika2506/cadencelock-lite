@@ -1,11 +1,52 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CadenceLock Lite</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
-<body><header><b><i aria-hidden="true">▥</i> CadenceLock</b><small>LITE</small></header>
-<main><h1>Rhythm studio<span>.</span></h1><p>Enroll your typing rhythm and compare each keystroke against your profile.</p>
-<nav aria-label="Studio mode"><button id="enroll">Enroll profile</button><button id="verify">Verify rhythm</button></nav>
-<div class="layout"><section class="panel"><div class="heading"><h2 id="title">Enroll profile</h2><strong id="step">Sample 1 / 3</strong></div>
-<form><label for="phrase">Passphrase</label><input id="phrase" type="text" autocomplete="off" spellcheck="false" maxlength="64" placeholder="Type your passphrase"><p id="hint">Choose 2–64 characters and type the same phrase three times.</p><button class="primary" id="submit">Record sample</button> <button type="button" id="clear">Clear input</button></form>
-<output id="feedback" role="status">Ready to record.</output></section>
-<section class="panel settings"><div class="heading"><h2>Match settings</h2></div><label for="tolerance">Tolerance <output id="percent">20%</output></label><input id="tolerance" type="range" min="0" max="60" value="20"><div class="ends"><span>Strict</span><span>Forgiving</span></div><label for="method">Timing mode</label><select id="method"><option value="strict">Strict milliseconds</option><option value="relative">Normalized rhythm</option></select></section></div>
-<section class="scope"><div class="heading"><h2>Cadence monitor</h2><small>INTER-KEY LATENCY / MS</small></div><div class="legend"><span>Expected</span><span>Actual</span></div><div id="chart" aria-label="Timing intervals"></div><p id="caption"></p></section>
-<section class="history"><h2>Attempt history</h2><ol id="history"><li>No verification attempts this session.</li></ol></section></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore how the rhythm between your keystrokes can become a typing profile.">
+  <title>CadenceLock Lite</title>
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><span></span><span></span><span></span></span>CadenceLock <small>Lite</small></a>
+    <a class="source" href="https://github.com/sanika2506/cadencelock-lite">View source</a>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="intro">
+        <p class="eyebrow"><span></span> Keystroke dynamics demo</p>
+        <h1 id="headline">Every keystroke<br class="headline-break"> has a <em>rhythm.</em></h1>
+        <p class="lede">Type a practice passphrase three times to build your rhythm profile. Try it again to see how closely your timing matches, gap by gap.</p>
+        <a class="launch" href="studio.html">Open rhythm studio</a>
+        <p class="privacy">Your typing profile stays in this browser.</p>
+      </div>
+      <figure class="monitor">
+        <figcaption><strong>Cadence monitor</strong><span>Example timing</span></figcaption>
+        <div class="plot" role="img" aria-label="Example of eight keystroke gaps. Each pair of bars compares enrolled and attempted timing.">
+          <div class="axis" aria-hidden="true"><span>300 ms</span><span>200</span><span>100</span><span>0</span></div>
+          <div class="bars" aria-hidden="true">
+            <span style="--expected-gap:38%;--actual:46%"><i></i><i></i></span>
+            <span style="--expected-gap:70%;--actual:62%"><i></i><i></i></span>
+            <span style="--expected-gap:52%;--actual:57%"><i></i><i></i></span>
+            <span style="--expected-gap:79%;--actual:86%"><i></i><i></i></span>
+            <span style="--expected-gap:34%;--actual:41%"><i></i><i></i></span>
+            <span style="--expected-gap:58%;--actual:52%"><i></i><i></i></span>
+            <span style="--expected-gap:88%;--actual:82%"><i></i><i></i></span>
+            <span style="--expected-gap:48%;--actual:52%"><i></i><i></i></span>
+          </div>
+        </div>
+        <div class="legend"><span>Expected</span><span>Actual</span></div>
+      </figure>
+    </section>
+    <section class="guide" aria-labelledby="how">
+      <h2 id="how">How it works</h2>
+      <div class="steps">
+        <div><h3>Enroll a phrase</h3><p>Three matching samples establish your average timing between keys.</p></div>
+        <div><h3>Compare an attempt</h3><p>The live monitor shows which gaps land close to your recorded rhythm.</p></div>
+        <div><h3>Adjust the match</h3><p>Move the tolerance slider or switch between strict and normalized timing.</p></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
