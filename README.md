@@ -27,3 +27,5 @@ Normalized rhythm mode first multiplies all observed gaps by the ratio of the ex
 Headless Edge exercised three-sample enrollment, reload persistence, matching and mismatching submissions, repeat suppression, paste cancellation, editing with Backspace and Shift, and both 200/300 ms scoring examples. No console errors or uncaught browser exceptions occurred in that run.
 
 [User stories checklist](USER_STORIES.chk) · [README questions](05_README_QUESTIONS.MD)
+
+[Open the deployed studio (owner access)](https://cadencelock-lite-scriptwars.equalforum128.chatgpt.site)
