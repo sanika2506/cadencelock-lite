@@ -32,7 +32,7 @@ Headless Edge exercised three-sample enrollment, reload persistence, matching an
 
 The app warns touch users to use a physical keyboard. It accepts printable keys from the active keyboard layout, including Caps Lock and Shift output. IME composition is not measured. A correction removes corresponding timestamps and hold times. The minimum phrase length is four characters. Tolerance ranges from 0% to 60% and never accepts a text mismatch. The four-character minimum still offers very little timing data, so this remains an educational demo.
 
-Run the scoring tests with `node --test scoring.test.js`. A Lighthouse run on the deployed landing page reported accessibility 100, best practices 100, and SEO 100. Keyboard hardware comparisons and testing under heavy browser load require physical devices.
+Run the scoring tests with `node --test scoring.test.js`. A Lighthouse run on the deployed landing page reported performance 86, accessibility 100, best practices 100, and SEO 100. The studio reported performance 86, accessibility 96, best practices 88, and SEO 100 before its chart role was corrected. The remaining best-practices finding flags the intentional paste block required by the project. Keyboard hardware comparisons and testing under heavy browser load require physical devices.
 
 [User stories checklist](USER_STORIES.chk) · [README questions](05_README_QUESTIONS.MD)
 
