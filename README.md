@@ -4,9 +4,9 @@ A keyboard rhythm trainer built with HTML, CSS and vanilla JavaScript. Open the 
 
 ![CadenceLock studio after a successful unlock, showing paired timing bars](docs/studio.png)
 
-Type a custom phrase three consecutive times to enroll. A mismatch restarts the sequence. The studio averages each gap independently and saves the phrase and its timing profile in this browser's localStorage. Verification requires the same text and a similarity score at or above the selected threshold. The last five decisions stay in session memory.
+Type a practice phrase of 4–64 characters three consecutive times to enroll. A mismatch restarts the sequence. The studio averages each keydown-to-keydown gap independently and saves the phrase's SHA-256 hash, length, and timing profile in this browser's localStorage. If keyup data is available for every character, it also averages key hold times. Verification requires the same phrase and a similarity score at or above the selected threshold. The last five decisions stay in session memory and clear on refresh.
 
-Use a practice phrase. The profile includes readable text, and the client-side decision only controls this demo's feedback.
+Use a practice phrase. This client-side timing demo is not a secure login. A hash of a guessable phrase can still be guessed offline. The app makes no server request for enrollment or verification. Delete my profile removes the saved profile from this browser.
 
 On the landing page, click or keyboard-activate **Tap a beat** four times to measure three intervals and their average. A fifth tap starts another round. The sampler keeps its measurements in page memory and opens without enrollment.
 
@@ -16,15 +16,15 @@ In the studio, **Timing insights** compares the mean recorded and attempted gaps
 
 In [handleKeydown](dist/app.js), each accepted printable key adds one character and one performance.now() timestamp. Five letters give five timestamps. Backspace twice removes two characters and their corresponding timestamps with splice, leaving three of each. Shift has a multi-character key name and returns before capture. The uppercase letter adds the fourth timestamp, so intervals returns three gaps.
 
-The handler ignores event.repeat before any mutation. Selected deletions remove the same range from both representations. New typing must append or replace a suffix so that the surviving timestamps remain chronological. Clear input resets both arrays of observations (the field text and its timestamps). Clipboard paste and unmeasured edits cannot supply a timing sample.
+The handler ignores event.repeat before any mutation. Selected deletions remove the same range from the text, timestamps, and hold-time arrays. New typing must append or replace a suffix so that surviving timestamps remain chronological. Clear input resets the arrays. Clipboard paste and unmeasured edits cannot supply a timing sample.
 
 ## Question 02 — exact scoring and tolerance
 
-In [similarity](dist/app.js), strict mode gives each gap a contribution of `max(0, 1 − |actual − expected| / max(1, expected))`. The percentage is 100 times the mean contribution. For an expected 200 ms and an actual 300 ms, the gap contributes **50%**. With only that gap, the attempt scores exactly 50%.
+In [similarity](dist/scoring.js), strict mode gives each gap a contribution of `max(0, 1 − |actual − expected| / max(1, expected))`. The percentage is 100 times the mean contribution. For an expected 200 ms and an actual 300 ms, the gap contributes **50%**. With only that gap and no hold-time data, the attempt scores exactly 50%.
 
-Tolerance changes the acceptance threshold for the next submission. At 20% tolerance, the minimum is 80% and that attempt is denied. At 50% tolerance, the minimum is 50% and it unlocks. The comparison uses the unrounded score. A text mismatch always gives 0% and is denied.
+Tolerance changes the acceptance threshold for the next submission. At 20% tolerance, the minimum is 80% and that attempt is denied. The slider is capped at 60% tolerance, so an attempt scoring 50% is still denied. The comparison uses the unrounded score. A text mismatch always gives 0% and is denied.
 
-Normalized rhythm mode first multiplies all observed gaps by the ratio of the expected mean to the observed mean (when the observed mean is positive). A single 300 ms gap therefore rescales to 200 ms and scores 100%. Multiple gaps retain their relative proportions. The chart always shows measured milliseconds.
+Normalized rhythm mode first multiplies all observed gaps by the ratio of the expected mean to the observed mean (when the observed mean is positive). A single 300 ms gap therefore rescales to 200 ms and scores 100%. Multiple gaps retain their relative proportions. The chart always shows measured milliseconds. When both enrollment and verification captured every key hold time, the final score uses 70% flight timing and 30% hold timing. The hold component uses strict milliseconds.
 
 ## Verification
 

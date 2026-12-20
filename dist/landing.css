@@ -30,7 +30,7 @@ a { color: inherit; }
 .source:hover { background: white; }
 .hero {
   display: grid;
-  grid-template-columns: 1.08fr 1fr;
+  grid-template-columns: .85fr 1.15fr;
   align-items: center;
   gap: clamp(2rem, 6vw, 6rem);
   padding: clamp(4rem, 8vw, 7rem) 0;
@@ -46,7 +46,8 @@ h1 em { font-family: Georgia, serif; font-weight: 400; color: #405c37; }
 .launch { color: white; background: var(--ink); }
 .launch:hover { background: #405c37; }
 .privacy { font-size: .86rem; color: var(--muted); margin-bottom: 0; }
-.monitor { min-width: 0; margin: 0; color: #f4f8ed; background: #1e2922; border-radius: 1.6rem; overflow: hidden; box-shadow: 0 20px 45px -26px #223c26aa; }
+.monitor { min-width: 0; margin: 0; color: #f4f8ed; background: #1e2922; border-radius: 1.6rem; overflow: hidden; box-shadow: 0 20px 45px -26px #223c26aa; grid-column: 1; grid-row: 1; }
+.intro { grid-column: 2; grid-row: 1; }
 .monitor figcaption { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; padding: 1.45rem 1.45rem .5rem; }
 .monitor strong { font-size: 1.35rem; letter-spacing: -.045em; }
 .monitor figcaption span, .axis, .legend { color: #c3d1bf; font: .8rem ui-monospace, monospace; }
@@ -65,7 +66,7 @@ h1 em { font-family: Georgia, serif; font-weight: 400; color: #405c37; }
 #tap:active { transform: translateY(2px); }
 #tap:focus-visible { outline-color: white; }
 #sample-status { font-size: .88rem; }
-.guide { border-top: 1px solid var(--line); padding: 2.5rem 0 4rem; }
+.guide { border-top: 1px solid var(--line); padding: 2.5rem 0 4rem; display:grid; grid-template-columns:1fr 1fr; gap:2rem; }
 .guide h2 { font-size: clamp(1.8rem,3vw,2.5rem); margin: 0 0 1.25rem; letter-spacing: -.06em; }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .steps > div { border: 1px solid var(--line); border-radius: 1.2rem; background: white; padding: 1.5rem; }
@@ -74,6 +75,8 @@ h1 em { font-family: Georgia, serif; font-weight: 400; color: #405c37; }
 .steps p { margin: .45rem 0 0; color: var(--muted); }
 @media(max-width: 780px) {
   .hero { grid-template-columns: 1fr; gap: 2.5rem; padding: 3.5rem 0; }
+  .monitor,.intro { grid-column:1; grid-row:auto; }
+  .guide { grid-template-columns:1fr; }
   .headline-break { display: none; }
   .steps { grid-template-columns: 1fr; }
 }
